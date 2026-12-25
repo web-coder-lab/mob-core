@@ -1,0 +1,13 @@
+name: Keep MOB CORE alive
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping API and uptime bot
+        run: |
+          curl -fsS -m 20 https://mob-core-api.onrender.com/health/live || true
+          curl -fsS -m 20 https://mob-core-uptime.onrender.com/health || true
